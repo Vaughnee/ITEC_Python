@@ -2,32 +2,60 @@
 # Section: BSIT 2-7
 
 # PREEMPTIVE PRIORITY SCHEDULING
-def preemptive_priority():
-    num_processes = int(input("How many processes do you want? "))
+def preemptive_priority(num_processes):
 
     process_data = []
 
     for i in range(num_processes):
-
+        
         process_id = f"P{i + 1}"
 
-        arrival_time = int(input(f"Enter AT for {process_id}: "))
-        burst_time = int(input(f"Enter BT for {process_id}: "))
-        priority = int(input(f"Enter PR for {process_id}: "))
+        while True:
+            try:
+                arrival_time = int(input(f"Enter AT for {process_id}: "))
 
-        process_data.append({
+                if arrival_time < 0:
+                    print("Invalid! AT cannot be negative.")
+                else:
+                    break
+            except ValueError:
+                print("Invalid! Please enter a number.")
 
-            "process": process_id,
-            "arrival_time": arrival_time,
-            "burst_time": burst_time,
-            "priority": priority,
+        while True:
+            try:
+                burst_time = int(input(f"Enter BT for {process_id}: "))
 
-            "remaining_time": burst_time,
+                if burst_time < 1:
+                    print("Invalid! BT cannot be less than 1.")
+                else:
+                    break
+            except ValueError:
+                print("Invalid! Please enter a number.")
 
-            "completion_time": 0,
-            "turnaround_time": 0,
-            "waiting_time": 0
-        })
+        while True:
+            try:
+                priority = int(input(f"Enter PR for {process_id}: "))
+
+                if priority < 1:
+                    print("Invalid! PR cannot be less than 1.")
+                else:
+                    break
+            except ValueError:
+                print("Invalid! Please enter a number.")
+
+            process_data.append({
+
+                "process": process_id,
+                "arrival_time": arrival_time,
+                "burst_time": burst_time,
+                "priority": priority,
+
+                "remaining_time": burst_time,
+
+                "completion_time": 0,
+                "turnaround_time": 0,
+                "waiting_time": 0
+            })
 
     current_time = 0
 
@@ -161,7 +189,6 @@ def preemptive_priority():
 
 # NON-PREEMPTIVE PRIORITY SCHEDULING
 def non_preemptive_priority():
-    num_processes = int(input("How many processes do you want? "))
 
     process_data = []
 
@@ -169,18 +196,47 @@ def non_preemptive_priority():
 
         process_id = f"P{i + 1}"
 
-        arrival_time = int(input(f"Enter AT for {process_id}: "))
-        burst_time = int(input(f"Enter BT for {process_id}: "))
-        priority = int(input(f"Enter PR for {process_id}: "))
+        while True:
+            try:
+                arrival_time = int(input(f"Enter AT for {process_id}: "))
 
-        process_data.append({
-            "process": process_id,
-            "arrival_time": arrival_time,
-            "burst_time": burst_time,
-            "priority": priority,
-            "completion_time": 0,
-            "turnaround_time": 0,
-            "waiting_time": 0
+                if arrival_time < 0:
+                    print("Invalid! AT cannot be negative.")
+                else:
+                    break
+            except ValueError:
+                print("Invalid! Please enter a number.")
+
+        while True:
+            try:
+                burst_time = int(input(f"Enter BT for {process_id}: "))
+
+                if burst_time < 1:
+                    print("Invalid! BT cannot be less than 1.")
+                else:
+                    break
+            except ValueError:
+                print("Invalid! Please enter a number.")
+
+        while True:
+            try:
+                priority = int(input(f"Enter PR for {process_id}: "))
+
+                if priority < 1:
+                    print("Invalid! PR cannot be less than 1.")
+                else:
+                    break
+            except ValueError:
+                print("Invalid! Please enter a number.")
+
+            process_data.append({
+                "process": process_id,
+                "arrival_time": arrival_time,
+                "burst_time": burst_time,
+                "priority": priority,
+                "completion_time": 0,
+                "turnaround_time": 0,
+                "waiting_time": 0
         })
 
     current_time = 0
@@ -313,16 +369,29 @@ print("PRIORITY CPU SCHEDULING SIMULATOR")
 print("Press 1 for preemptive and 2 for non-preemptive")
 
 while True:
+    try:
+        user_choice = int(input("Enter choice: "))
 
-    user_choice = int(input("Enter choice: "))
+        if user_choice not in [1, 2]:
+            print("Invalid choice.")
+            continue
 
-    if user_choice == 1:
-        preemptive_priority()
+        num_processes = int(input("How many processes do you want? "))
+
+        if num_processes <= 0:
+            print("Processes should be greater than 0")
+            continue
+
         break
 
-    elif user_choice == 2:
-        non_preemptive_priority()
-        break
+    except ValueError:
+        print("Invalid! Please enter a number.")
 
-    else:
-        print("Invalid choice.")
+if user_choice == 1:
+    preemptive_priority(num_processes)
+
+elif user_choice == 2:
+    non_preemptive_priority(num_processes)
+
+else:
+    print("Invalid choice.")
