@@ -11,9 +11,9 @@ def preemptive_priority():
 
         process_id = f"P{i + 1}"
 
-        arrival_time = int(input(f"Enter Arrival Time for {process_id}: "))
-        burst_time = int(input(f"Enter Burst Time for {process_id}: "))
-        priority = int(input(f"Enter Priority for {process_id}: "))
+        arrival_time = int(input(f"Enter AT for {process_id}: "))
+        burst_time = int(input(f"Enter BT for {process_id}: "))
+        priority = int(input(f"Enter PR for {process_id}: "))
 
         process_data.append({
 
@@ -105,8 +105,8 @@ def preemptive_priority():
 
     cpu_utilization = (total_burst_time / total_completion_time) * 100
 
-    print("\nNON-PREEMPTIVE PRIORITY SCHEDULING")
-    print("-" * 100)
+    print("\n=== Preemptive Priority Scheduling ===")
+    print("\n")
 
     print(
         f"{'Process':<10}"
@@ -118,7 +118,7 @@ def preemptive_priority():
         f"{'WT':<10}"
     )
 
-    print("-" * 100)
+    print("-" * 70)
 
     total_turnaround = 0
     total_waiting = 0
@@ -137,9 +137,7 @@ def preemptive_priority():
             f"{process['turnaround_time']:<10}"
             f"{process['waiting_time']:<10}"
         )
-
-    print("-" * 100)
-
+    print("\n")
     print("\nGantt Chart:")
 
     for item in gantt_chart:
@@ -152,14 +150,14 @@ def preemptive_priority():
     for item in gantt_chart:
         print(f"{item['end']:>6}", end="")
 
-    print()
+    print("\n")
 
     average_turnaround = total_turnaround / num_processes
     average_waiting = total_waiting / num_processes
 
-    print(f"CPU Utilization: {cpu_utilization:.2f}%")
-    print(f"\nAverage TAT: {average_turnaround:.2f}ms")
-    print(f"Average WT: {average_waiting:.2f}ms")
+    print(f"CPU Utilization : {total_burst_time}/{total_completion_time} x 100 = {cpu_utilization:.2f}%")
+    print(f"Average TAT     : {total_turnaround}/{num_processes} = {average_turnaround:.2f}ms")
+    print(f"Average WT      : {total_waiting}/{num_processes} = {average_waiting:.2f}ms")
 
 # NON-PREEMPTIVE PRIORITY SCHEDULING
 def non_preemptive_priority():
@@ -171,9 +169,9 @@ def non_preemptive_priority():
 
         process_id = f"P{i + 1}"
 
-        arrival_time = int(input(f"Enter Arrival Time for {process_id}: "))
-        burst_time = int(input(f"Enter Burst Time for {process_id}: "))
-        priority = int(input(f"Enter Priority for {process_id}: "))
+        arrival_time = int(input(f"Enter AT for {process_id}: "))
+        burst_time = int(input(f"Enter BT for {process_id}: "))
+        priority = int(input(f"Enter PR for {process_id}: "))
 
         process_data.append({
             "process": process_id,
@@ -256,8 +254,8 @@ def non_preemptive_priority():
 
     cpu_utilization = (total_burst_time / total_completion_time) * 100
 
-    print("\nNON-PREEMPTIVE PRIORITY SCHEDULING")
-    print("-" * 100)
+    print("\n=== Non-Preemptive Priority Scheduling ===")
+    print()
 
     print(
         f"{'Process':<10}"
@@ -269,7 +267,7 @@ def non_preemptive_priority():
         f"{'WT':<10}"
     )
 
-    print("-" * 100)
+    print("-" * 60)
 
     total_turnaround = 0
     total_waiting = 0
@@ -289,7 +287,7 @@ def non_preemptive_priority():
             f"{process['waiting_time']:<10}"
         )
 
-    print("-" * 100)
+    print("\n")
 
     print("\nGantt Chart:")
 
@@ -308,9 +306,9 @@ def non_preemptive_priority():
     average_turnaround = total_turnaround / num_processes
     average_waiting = total_waiting / num_processes
 
-    print(f"CPU Utilization: {cpu_utilization:.2f}%")
-    print(f"\nAverage TAT: {average_turnaround:.2f}ms")
-    print(f"Average WT: {average_waiting:.2f}ms")
+    print(f"CPU Utilization : {total_burst_time}/{total_completion_time} x 100 = {cpu_utilization:.2f}%")
+    print(f"Average TAT     : {total_turnaround}/{num_processes} = {average_turnaround:.2f}ms")
+    print(f"Average WT      : {total_waiting}/{num_processes} = {average_waiting:.2f}ms")
 
 
 print("PRIORITY CPU SCHEDULING SIMULATOR")
