@@ -1,31 +1,17 @@
 # SJF (Shortest Job First) Scheduling Algorithm
 
-# So, Non-preemptive version to.
-# Non-preemptive means TATAPUSIN NIYA MUNA ANG BUONG PROCESS BAGO LUMIPAT SA IBANG PROCESS
-
-
-# Line 8 - basically input lang yan pre
 num_processes = int(input("Enter the number of processes: "))
 
-# Line 11 gumawa/initialized lang tayo ng LIST... or parang arraylist/array sa Java
 process_data = []
 
-# For loop. Gagana sya paulit-ulit base sa kung ilan ang ininput mo sa line 8
+# Input
 for i in range(num_processes):
     process_id = f"P{i + 1}"
 
     arrival_time = int(input(f"Enter Arrival Time for {process_id}: "))
     burst_time = int(input(f"Enter Burst Time for {process_id}: "))
 
-    # yung list kanina sa Line 8 pwede siya gawing DICTIONARY
-    # simple lang siya intindihin.
-
-    # "process" -> parang VARIABLE NAME | makikita mo yung "process" sa line 29
-    #  : -> taga paghiwalay             | makikita mo yung ":" sa line 29
-    # process_id galing yan sa line 15  | makikita mo yung "process_id" sa line 29
-
-    # APPEND means ilagay sa loob niya
-    process_data.append({ 
+    process_data.append({
         "process": process_id,
         "arrival_time": arrival_time,
         "burst_time": burst_time,
@@ -34,13 +20,14 @@ for i in range(num_processes):
         "waiting_time": 0
     })
 
-current_time = 0 # syempre laging sa ZERO ang start sa gantt chart diba?
+current_time = 0
 
-remaining_processes = process_data.copy() # cinopy natin yung process_data. Tapos, pinangalanan na remaining_processes
+completed_processes = []
+remaining_processes = process_data.copy()
 
-gantt_chart = [] # Initialized muna. EMPTY pa to
+gantt_chart = []
 
-while remaining_processes: # since same yung remaining_processes at process_data ng laman since cinopy lang siya. Kung ilan ang ininput ni user sa line 8 ganon karami ang loops na gagawin
+while remaining_processes:
 
     available_processes = []
 
@@ -61,18 +48,12 @@ while remaining_processes: # since same yung remaining_processes at process_data
         })
 
         current_time = next_arrival
-        continue # yung WHILE LOOP hanggang dito lang, babalik ulit yan sa taas depende sa dami ng ininput ni user sa line 8
+        continue
 
-    current_process = min(available_processes, key=lambda x: x["burst_time"]) # gumawa tayo ng bagong variable named "current_process" tapos naka sorted sya base sa ['burst_time'] tapos mapapansin mo may min() ibigsabihin. Naka-sorted sa pinakamababang ['burst_time']
+    current_process = min(available_processes, key=lambda x: x["burst_time"])
 
     start_time = current_time
 
-    # ETO PRE FORMULA SUBSITUTION LANG TO PRE. NAARAL NA NATIN  TO AT FAMILIAR KANA DIYAN
-    # Yung B.A.B mnenomic natin
-
-    # COMPLETION_TIME = CT + BT | makikita to sa line 76
-    # TURNAROUND_TIME = CT - AT | makikita to sa line 84
-    # WAITING_TIME = TT - BT    | makikita to sa line 85
     current_process["completion_time"] = current_time + current_process["burst_time"]
 
     gantt_chart.append({
@@ -86,34 +67,21 @@ while remaining_processes: # since same yung remaining_processes at process_data
     
     current_time = current_process["completion_time"]
 
+    completed_processes.append(current_process)
     remaining_processes.remove(current_process)
 
-
-
-total_burst_time = 0 # nag-initialized lang tayo ng variable. Which is total_burst_time
+total_burst_time = 0
 
 for process in process_data:
-    total_burst_time += process["burst_time"] # i-add yung BT ng paulit-ulit hanggang maubos ni FOR LOOP. Sp, makukuha natin ang total BT
+    total_burst_time += process["burst_time"]
 
-# Dito naman sa Line 100 gumamit tayo ng max() para makuha ang highest Completion_Time
-# Medyo mali nga ako dito sa name ng variable, dapat siguro highest_CT name nyan imbis na total_completion_time
 total_completion_time = max(
     process["completion_time"]
     for process in process_data
 )
 
-# Formula ulit to pre ng CPU UTILIZATION
-# kaya tayo nag gawa ng total_burst_time sa line 93 para magamit natin sa pagsosolve sa CPU UTIL
-cpu_utilization = (total_burst_time / total_completion_time) * 100
-
-
-
-
-
-
-# ================================================================================================================
-#                  IHIWALAY NATIN YUNG ILALIM NA PART KASI PURO PRINT LANG NG RESULT YAN PRE
-# ================================================================================================================
+cpu_utilization = (
+total_burst_time / total_completion_time) * 100
 
 print("\nSJF Scheduling Result")
 print("-" * 110)
