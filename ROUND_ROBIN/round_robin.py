@@ -7,7 +7,7 @@ def round_robin(num_processes):
 
     while True:
         try:
-            time_quantum = int(input("Enter time quantum: "))
+            time_quantum = int(input("Enter the time quantum: "))
             if time_quantum < 1:
                 print("Invalid! Time quantum cannot be less than 1.")
             else:
@@ -143,7 +143,7 @@ def round_robin(num_processes):
         total_burst_time / total_completion_time
     ) * 100
 
-    print("\n=== Round Robin Scheduling ===")
+    print(f"\n=== Round Robin Scheduling (Time Quantum = {time_quantum}) ===")
     print("")
 
     print(

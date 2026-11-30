@@ -364,7 +364,7 @@ def non_preemptive_priority():
     print(f"Average TAT     : {total_turnaround}/{num_processes} = {average_turnaround:.2f}ms")
     print(f"Average WT      : {total_waiting}/{num_processes} = {average_waiting:.2f}ms")
 
-
+# HERE IS THE MAIN CODE FOR RUNNING
 print("PRIORITY CPU SCHEDULING SIMULATOR")
 print("Press 1 for preemptive and 2 for non-preemptive")
 
