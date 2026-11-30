@@ -3,7 +3,7 @@
 
 # PREEMPTIVE PRIORITY SCHEDULING
 def preemptive_priority():
-    num_processes = int(input("Enter the number of processes: "))
+    num_processes = int(input("How many processes do you want? "))
 
     process_data = []
 
@@ -106,13 +106,13 @@ def preemptive_priority():
     cpu_utilization = (total_burst_time / total_completion_time) * 100
 
     print("\n=== Preemptive Priority Scheduling ===")
-    print("\n")
+    print("")
 
     print(
         f"{'Process':<10}"
         f"{'AT':<10}"
         f"{'BT':<10}"
-        f"{'PR':<10}"
+        f"{'Priority':<10}"
         f"{'CT':<10}"
         f"{'TAT':<10}"
         f"{'WT':<10}"
@@ -137,7 +137,7 @@ def preemptive_priority():
             f"{process['turnaround_time']:<10}"
             f"{process['waiting_time']:<10}"
         )
-    print("\n")
+
     print("\nGantt Chart:")
 
     for item in gantt_chart:
@@ -161,7 +161,7 @@ def preemptive_priority():
 
 # NON-PREEMPTIVE PRIORITY SCHEDULING
 def non_preemptive_priority():
-    num_processes = int(input("Enter the number of processes: "))
+    num_processes = int(input("How many processes do you want? "))
 
     process_data = []
 
@@ -255,19 +255,19 @@ def non_preemptive_priority():
     cpu_utilization = (total_burst_time / total_completion_time) * 100
 
     print("\n=== Non-Preemptive Priority Scheduling ===")
-    print()
+    print("")
 
     print(
         f"{'Process':<10}"
         f"{'AT':<10}"
         f"{'BT':<10}"
-        f"{'PR':<10}"
+        f"{'Priority':<10}"
         f"{'CT':<10}"
         f"{'TAT':<10}"
         f"{'WT':<10}"
     )
 
-    print("-" * 60)
+    print("-" * 70)
 
     total_turnaround = 0
     total_waiting = 0
@@ -287,8 +287,6 @@ def non_preemptive_priority():
             f"{process['waiting_time']:<10}"
         )
 
-    print("\n")
-
     print("\nGantt Chart:")
 
     for item in gantt_chart:
@@ -301,7 +299,7 @@ def non_preemptive_priority():
     for item in gantt_chart:
         print(f"{item['end']:>6}", end="")
 
-    print()
+    print("\n")
 
     average_turnaround = total_turnaround / num_processes
     average_waiting = total_waiting / num_processes
