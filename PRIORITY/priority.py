@@ -43,19 +43,19 @@ def preemptive_priority(num_processes):
             except ValueError:
                 print("Invalid! Please enter a number.")
 
-            process_data.append({
+        process_data.append({
 
-                "process": process_id,
-                "arrival_time": arrival_time,
-                "burst_time": burst_time,
-                "priority": priority,
+            "process": process_id,
+            "arrival_time": arrival_time,
+            "burst_time": burst_time,
+            "priority": priority,
 
-                "remaining_time": burst_time,
+            "remaining_time": burst_time,
 
-                "completion_time": 0,
-                "turnaround_time": 0,
-                "waiting_time": 0
-            })
+            "completion_time": 0,
+            "turnaround_time": 0,
+            "waiting_time": 0
+        })
 
     current_time = 0
 
@@ -188,7 +188,7 @@ def preemptive_priority(num_processes):
     print(f"Average WT      : {total_waiting}/{num_processes} = {average_waiting:.2f}ms")
 
 # NON-PREEMPTIVE PRIORITY SCHEDULING
-def non_preemptive_priority():
+def non_preemptive_priority(num_processes):
 
     process_data = []
 
@@ -229,14 +229,14 @@ def non_preemptive_priority():
             except ValueError:
                 print("Invalid! Please enter a number.")
 
-            process_data.append({
-                "process": process_id,
-                "arrival_time": arrival_time,
-                "burst_time": burst_time,
-                "priority": priority,
-                "completion_time": 0,
-                "turnaround_time": 0,
-                "waiting_time": 0
+        process_data.append({
+            "process": process_id,
+            "arrival_time": arrival_time,
+            "burst_time": burst_time,
+            "priority": priority,
+            "completion_time": 0,
+            "turnaround_time": 0,
+            "waiting_time": 0
         })
 
     current_time = 0
